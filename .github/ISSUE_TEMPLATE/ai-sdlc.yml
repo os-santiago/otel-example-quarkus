@@ -1,0 +1,59 @@
+# ai-sdlc issue form for os-santiago/otel-example-quarkus, proposed by ./install.sh init-manifest.
+# Review it, then commit it to that repository as .github/ISSUE_TEMPLATE/ai-sdlc.yml.
+# It applies no label on purpose: an authorized maintainer adds the trigger label.
+name: ai-sdlc change
+description: "One small change ai-sdlc can deliver: a module, observable acceptance criteria."
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ai-sdlc reads this issue before any work starts. It starts only when the issue has at least one acceptance criterion, and it works best on one small change in one module, with criteria a test or reviewer can check.
+
+        Filing the issue starts nothing: a maintainer applies the installation's trigger label. Format: https://github.com/os-santiago/ai-sdlc/blob/main/docs/try-it.md#issue-format
+  - type: input
+    id: module
+    attributes:
+      label: "Module or component"
+      description: "Where the change lives: a module, component, file or endpoint."
+      placeholder: "for example: the api module, src/orders/, GET /api/orders"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: "Current behaviour"
+      description: "What happens today, with the input and what you observe (status code, message, output)."
+    validations:
+      required: false
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behaviour"
+      description: "What should happen instead."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Acceptance criteria"
+      description: "One observable criterion per line, each line starting with `- `. Name what a test can check: a status code, field, file, message, command output, endpoint, UI element or test name. Use 1 to 8 criteria; more usually means more than one issue. Do not repeat what ai-sdlc enforces anyway (independent review, required checks, deployment)."
+      placeholder: |
+        - `POST /api/orders` with an empty `name` returns `400`.
+        - A `name` of exactly 255 characters is accepted.
+        - Tests cover an empty, a 255-character and a 256-character `name`.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: "Example inputs and outputs"
+      description: "Concrete requests, commands or values and the result each must give."
+    validations:
+      required: false
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: "Out of scope"
+      description: "What this issue must not change, so the change stays small."
+    validations:
+      required: false
