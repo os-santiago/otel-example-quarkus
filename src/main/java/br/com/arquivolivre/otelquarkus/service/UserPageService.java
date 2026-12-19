@@ -6,6 +6,7 @@ import br.com.arquivolivre.otelquarkus.repository.UserRepository;
 import io.quarkus.panache.common.Sort;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.ws.rs.BadRequestException;
 import java.util.List;
 
 /** Paginated user listing ordered by id ascending. */
@@ -26,6 +27,9 @@ public class UserPageService {
         long offset = (long) page * (long) size;
         if (offset >= total) {
             return new UserPage(List.of(), page, size, total, totalPages);
+        }
+        if (offset > Integer.MAX_VALUE) {
+            throw new BadRequestException("page * size exceeds the supported offset range");
         }
         List<User> items = userRepository.findAll(Sort.ascending("id")).page(page, size).list();
         return new UserPage(items, page, size, total, totalPages);
