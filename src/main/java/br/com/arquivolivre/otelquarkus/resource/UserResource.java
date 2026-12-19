@@ -240,6 +240,24 @@ public class UserResource {
         return Response.ok(health).build();
     }
 
+    @GET
+    @Path("/page")
+    @Operation(summary = "Get users page", description = "Paginated users ordered by id")
+    @APIResponse(responseCode = "200", description = "Success")
+    @APIResponse(responseCode = "400", description = "Invalid page or size")
+    public Response getUsersPage(
+            @QueryParam("page") @DefaultValue("0") int page,
+            @QueryParam("size") @DefaultValue("20") int size) {
+        if (page < 0 || size < 1 || size > 100) {
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity(
+                            createErrorResponse(
+                                    "page must be >= 0 and size must be between 1 and 100"))
+                    .build();
+        }
+        return Response.ok(userService.getUsersPage(page, size)).build();
+    }
+
     /** Helper method to create error response */
     private Map<String, String> createErrorResponse(String message) {
         Map<String, String> error = new HashMap<>();

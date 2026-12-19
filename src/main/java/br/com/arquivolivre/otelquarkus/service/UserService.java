@@ -308,4 +308,18 @@ public class UserService {
         LOG.infof("Total user count: %d", count);
         return count;
     }
+
+    /** Get one page of users ordered by id ascending. */
+    @WithSpan("UserService.getUsersPage")
+    public br.com.arquivolivre.otelquarkus.model.UserPage getUsersPage(int page, int size) {
+        long total = userRepository.countUsers();
+        List<User> items =
+                userRepository
+                        .findAll(io.quarkus.panache.common.Sort.by("id"))
+                        .page(io.quarkus.panache.common.Page.of(page, size))
+                        .list();
+        int totalPages = (int) ((total + size - 1) / size);
+        return new br.com.arquivolivre.otelquarkus.model.UserPage(
+                items, page, size, total, totalPages);
+    }
 }
