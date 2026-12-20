@@ -1,6 +1,7 @@
 package br.com.arquivolivre.otelquarkus.service;
 
 import br.com.arquivolivre.otelquarkus.model.User;
+import br.com.arquivolivre.otelquarkus.model.UserPage;
 import br.com.arquivolivre.otelquarkus.repository.UserRepository;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
@@ -94,6 +95,26 @@ public class UserService {
 
         LOG.infof("Retrieved %d users", users.size());
         return users;
+    }
+
+    /**
+     * Get one page of users ordered by id.
+     *
+     * @throws IllegalArgumentException if page is negative or size is outside 1..100
+     */
+    @WithSpan("UserService.getUsersPage")
+    public UserPage getUsersPage(int page, int size) {
+        if (page < 0) {
+            throw new IllegalArgumentException("page must be >= 0");
+        }
+        if (size < 1 || size > 100) {
+            throw new IllegalArgumentException("size must be between 1 and 100");
+        }
+        long total = userRepository.countUsers();
+        int totalPages = (int) ((total + size - 1) / size);
+        long offset = (long) page * size;
+        List<User> items = offset >= total ? List.of() : userRepository.findPage(page, size);
+        return new UserPage(items, page, size, total, totalPages);
     }
 
     /**

@@ -2,6 +2,7 @@ package br.com.arquivolivre.otelquarkus.repository;
 
 import br.com.arquivolivre.otelquarkus.model.User;
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
+import io.quarkus.panache.common.Page;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -12,6 +13,17 @@ import java.util.Optional;
  */
 @ApplicationScoped
 public class UserRepository implements PanacheRepository<User> {
+
+    /**
+     * Find one page of users ordered by id ascending.
+     *
+     * @param page zero-based page index
+     * @param size page size
+     * @return users of that page
+     */
+    public List<User> findPage(int page, int size) {
+        return find("order by id asc").page(Page.of(page, size)).list();
+    }
 
     /**
      * Find user by email
