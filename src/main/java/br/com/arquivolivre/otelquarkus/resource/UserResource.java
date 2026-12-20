@@ -48,6 +48,23 @@ public class UserResource {
     }
 
     @GET
+    @Path("/page")
+    @Operation(summary = "Get users page", description = "Paginated user listing ordered by id")
+    @APIResponse(responseCode = "200", description = "Success")
+    @APIResponse(responseCode = "400", description = "Invalid page or size")
+    public Response getUsersPage(
+            @QueryParam("page") @DefaultValue("0") int page,
+            @QueryParam("size") @DefaultValue("20") int size) {
+        try {
+            return Response.ok(userService.getUsersPage(page, size)).build();
+        } catch (IllegalArgumentException e) {
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity(createErrorResponse(e.getMessage()))
+                    .build();
+        }
+    }
+
+    @GET
     @Path("/{id}")
     @Operation(summary = "Get user by ID", description = "Retrieve a specific user by their ID")
     @APIResponse(
