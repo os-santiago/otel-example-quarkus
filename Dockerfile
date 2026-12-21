@@ -1,6 +1,7 @@
 # Multi-stage Dockerfile for Quarkus Application
 # Stage 1: Build stage
-FROM maven:3-eclipse-temurin-26-alpine AS build
+# Maven is pinned to 3.9.x because the Maven 3.10 prefix filter stalls on repository.jboss.org.
+FROM maven:3.9.16-eclipse-temurin-26-alpine@sha256:4c85d516dd8c7e50d49a403d604e565e0dbb09a790186fe3245725d313ae7cb9 AS build
 
 # Set working directory
 WORKDIR /app
